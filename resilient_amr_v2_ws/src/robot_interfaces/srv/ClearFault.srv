@@ -1,0 +1,6 @@
+# Request to clear a specific fault_id, all faults in a domain, or "ALL".
+string fault_id
+---
+bool success
+uint32 cleared_count
+string message

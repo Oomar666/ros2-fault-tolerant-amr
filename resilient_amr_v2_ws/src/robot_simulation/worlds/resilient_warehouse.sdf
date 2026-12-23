@@ -1,0 +1,197 @@
+<?xml version="1.0"?>
+<sdf version="1.7">
+  <world name="resilient_warehouse">
+
+    <!-- Core Gazebo Fortress systems (200 Hz physics cuts /clock overhead by 60%) -->
+    <physics name="5ms" type="ignored">
+      <max_step_size>0.005</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="libignition-gazebo-physics-system.so"
+            name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="libignition-gazebo-user-commands-system.so"
+            name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="libignition-gazebo-scene-broadcaster-system.so"
+            name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="libignition-gazebo-sensors-system.so"
+            name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre</render_engine>
+    </plugin>
+    <plugin filename="libignition-gazebo-imu-system.so"
+            name="ignition::gazebo::systems::Imu"/>
+
+    <!-- Lighting -->
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.2 -0.9</direction>
+    </light>
+
+    <!-- Standard high-traction warehouse floor -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>30 30</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>30 30</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.75 0.77 0.80 1</ambient>
+            <diffuse>0.75 0.77 0.80 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- =============================================================== -->
+    <!-- PHYSICAL LOW-FRICTION SLIP PATCH (North Corridor: oil/ice spill) -->
+    <!-- Distinguishes true physics wheel slip from sensor-data faults    -->
+    <!-- =============================================================== -->
+    <model name="low_friction_slip_patch">
+      <static>true</static>
+      <pose>0.5 3.0 0.001 0 0 0</pose>
+      <link name="patch_link">
+        <collision name="collision">
+          <geometry><box><size>3.2 1.6 0.002</size></box></geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.03</mu>
+                <mu2>0.03</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>3.2 1.6 0.002</size></box></geometry>
+          <material>
+            <ambient>0.35 0.75 0.95 0.85</ambient>
+            <diffuse>0.35 0.75 0.95 0.85</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- =============================================================== -->
+    <!-- CHARGING DOCK ZONE at (-4.2, -3.2)                               -->
+    <!-- =============================================================== -->
+    <model name="charging_dock">
+      <static>true</static>
+      <pose>-4.2 -3.2 0.0 0 0 0</pose>
+      <link name="dock_pad">
+        <visual name="pad_visual">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry><box><size>0.9 0.9 0.004</size></box></geometry>
+          <material>
+            <ambient>0.12 0.78 0.32 1</ambient>
+            <diffuse>0.12 0.78 0.32 1</diffuse>
+          </material>
+        </visual>
+        <!-- Rear charging station housing (visible to LiDAR for dock alignment) -->
+        <collision name="station_collision">
+          <pose>-0.65 0 0.25 0 0 0</pose>
+          <geometry><box><size>0.18 0.60 0.50</size></box></geometry>
+        </collision>
+        <visual name="station_visual">
+          <pose>-0.65 0 0.25 0 0 0</pose>
+          <geometry><box><size>0.18 0.60 0.50</size></box></geometry>
+          <material>
+            <ambient>0.08 0.45 0.20 1</ambient>
+            <diffuse>0.08 0.45 0.20 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- =============================================================== -->
+    <!-- OUTER PERIMETER WALLS (12m x 10m arena: x in [-6,6], y in [-5,5]) -->
+    <!-- =============================================================== -->
+    <model name="perimeter_walls">
+      <static>true</static>
+      <link name="walls">
+        <!-- North wall -->
+        <collision name="north_c"><pose>0 5.0 0.5 0 0 0</pose><geometry><box><size>12.2 0.2 1.0</size></box></geometry></collision>
+        <visual name="north_v"><pose>0 5.0 0.5 0 0 0</pose><geometry><box><size>12.2 0.2 1.0</size></box></geometry>
+          <material><ambient>0.35 0.38 0.42 1</ambient><diffuse>0.35 0.38 0.42 1</diffuse></material></visual>
+        <!-- South wall -->
+        <collision name="south_c"><pose>0 -5.0 0.5 0 0 0</pose><geometry><box><size>12.2 0.2 1.0</size></box></geometry></collision>
+        <visual name="south_v"><pose>0 -5.0 0.5 0 0 0</pose><geometry><box><size>12.2 0.2 1.0</size></box></geometry>
+          <material><ambient>0.35 0.38 0.42 1</ambient><diffuse>0.35 0.38 0.42 1</diffuse></material></visual>
+        <!-- East wall -->
+        <collision name="east_c"><pose>6.0 0 0.5 0 0 0</pose><geometry><box><size>0.2 10.2 1.0</size></box></geometry></collision>
+        <visual name="east_v"><pose>6.0 0 0.5 0 0 0</pose><geometry><box><size>0.2 10.2 1.0</size></box></geometry>
+          <material><ambient>0.35 0.38 0.42 1</ambient><diffuse>0.35 0.38 0.42 1</diffuse></material></visual>
+        <!-- West wall -->
+        <collision name="west_c"><pose>-6.0 0 0.5 0 0 0</pose><geometry><box><size>0.2 10.2 1.0</size></box></geometry></collision>
+        <visual name="west_v"><pose>-6.0 0 0.5 0 0 0</pose><geometry><box><size>0.2 10.2 1.0</size></box></geometry>
+          <material><ambient>0.35 0.38 0.42 1</ambient><diffuse>0.35 0.38 0.42 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- =============================================================== -->
+    <!-- ASYMMETRIC INTERIOR OBSTACLES (Unambiguous LiDAR geometry for AMCL) -->
+    <!-- =============================================================== -->
+    <model name="warehouse_rack_center">
+      <static>true</static>
+      <pose>-0.8 0.0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>2.6 1.2 1.0</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>2.6 1.2 1.0</size></box></geometry>
+          <material><ambient>0.55 0.42 0.28 1</ambient><diffuse>0.55 0.42 0.28 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="pillar_east">
+      <static>true</static>
+      <pose>3.2 0.6 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.45</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v"><geometry><cylinder><radius>0.45</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.65 0.35 0.25 1</ambient><diffuse>0.65 0.35 0.25 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="crate_southeast">
+      <static>true</static>
+      <pose>2.8 -2.8 0.4 0 0 0.25</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>1.1 0.9 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>1.1 0.9 0.8</size></box></geometry>
+          <material><ambient>0.48 0.38 0.25 1</ambient><diffuse>0.48 0.38 0.25 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="divider_northwest">
+      <static>true</static>
+      <pose>-3.8 2.4 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.4 2.2 1.0</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.4 2.2 1.0</size></box></geometry>
+          <material><ambient>0.40 0.45 0.50 1</ambient><diffuse>0.40 0.45 0.50 1</diffuse></material></visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

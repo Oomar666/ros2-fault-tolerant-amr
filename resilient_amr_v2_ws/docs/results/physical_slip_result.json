@@ -1,0 +1,17 @@
+{
+  "scenario": "physical_low_friction_slip_patch_mu_0.03",
+  "spawn_pose": [
+    0.5,
+    3.0,
+    0.0
+  ],
+  "cmd_linear_mps": 0.55,
+  "cmd_angular_radps": 0.85,
+  "mean_wheel_odom_speed_mps": 0.4388,
+  "mean_ground_truth_speed_mps": 0.1566,
+  "mean_linear_slip_error_mps": 0.2821,
+  "max_linear_slip_error_mps": 0.5142,
+  "mean_odom_imu_yaw_slip_radps": 0.6799,
+  "max_odom_imu_yaw_slip_radps": 0.8601,
+  "physical_slip_observed": true
+}

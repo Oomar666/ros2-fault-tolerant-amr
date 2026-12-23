@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "total_scenarios": 10,
+  "fault_scenarios": 9,
+  "classification_accuracy_pct": 100.0,
+  "safety_compliance_pct": 100.0,
+  "recovery_success_count": 8,
+  "recovery_success_rate_pct": 88.89,
+  "total_false_positives": 0,
+  "total_false_negatives": 0,
+  "mean_detection_latency_ms": 943.2,
+  "mean_recovery_time_ms": 7207.0,
+  "baseline_mean_loc_error_m": 0.048,
+  "fault_mean_loc_error_m": 0.1097
+}

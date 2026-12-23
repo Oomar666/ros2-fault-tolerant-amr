@@ -1,0 +1,31 @@
+recovery_manager_node:
+  ros__parameters:
+    use_sim_time: true
+    nominal_max_linear_vel: 0.50
+    nominal_max_angular_vel: 1.20
+
+    # Degraded speed tiers based on remaining reliable sensors
+    lidar_fallback_max_linear_vel: 0.18
+    lidar_fallback_max_angular_vel: 0.45
+    slip_degraded_max_linear_vel: 0.20
+    slip_degraded_max_angular_vel: 0.50
+    imu_degraded_max_linear_vel: 0.25
+    imu_degraded_max_angular_vel: 0.55
+    battery_warning_max_linear_vel: 0.28
+    battery_warning_max_angular_vel: 0.75
+    docking_max_linear_vel: 0.36
+    docking_max_angular_vel: 0.90
+
+    # Strict dead-reckoning drift boundaries when LiDAR is unavailable
+    max_fallback_distance_m: 2.5
+    max_fallback_duration_sec: 15.0
+    max_safe_uncertainty_m: 0.80
+
+    # Charging dock coordinates & energy feasibility margin
+    dock_x: -4.2
+    dock_y: -3.2
+    battery_pct_per_meter: 1.8
+    battery_dock_reserve_floor_pct: 8.0
+    battery_warning_dock_trigger_pct: 24.0
+    battery_critical_min_dock_voltage: 18.8
+    battery_critical_max_dock_dist_m: 3.5

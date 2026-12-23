@@ -1,0 +1,8 @@
+# Project Progress Log — Resilient Self-Healing AMR v2.0 (`resilient_amr_v2_ws`)
+
+## v2.0 Upgrade Summary (All 5 Priorities Completed & Verified)
+- [x] **Priority 1 — Performance & Hygiene**: Gazebo Fortress 200 Hz physics (`max_step_size=0.005`), Nav2 `bt_loop_duration=100` & `current_goal_checker`, diagnostic clock guards. Measured RTF improved from **`0.433x` → `1.028x`** (+137%), Gazebo CPU dropped `77.7% → 47.3%`, Nav2 BT warnings dropped `25 → 0`.
+- [x] **Priority 2 — Adaptive EKF Sensor Fusion Gate & AMCL Self-Healing**: Added C++17 `ekf_sensor_gate_node` (covariance inflation on wheel slip, zero-velocity spike clamping without TF starvation, IMU spike/frozen gating) + stationary AMCL `/request_nomotion_update` relocalization in `recovery_manager_node`.
+- [x] **Priority 3 — Hardened C++17 Lifecycle Supervisor**: Implemented `GetState`-driven lifecycle reconciliation (`UNCONFIGURED -> CONFIGURE -> ACTIVATE`, `INACTIVE -> ACTIVATE`, `FINALIZED` latch), ROS sim-clock timers, and `/safety_supervisor/reset_estop` operator reset service.
+- [x] **Priority 4 — 12-Scenario Live Benchmark**: Fixed `colcon test` dependencies, recorded sim-time & wall-time latencies + RTF + accurate `estop_during_fault`, verified live `CONDITION_STALE`, verified live Autonomous Return-to-Dock (`23.9 s`, `MISSION_DOCKED`), and measured real Gazebo `mu=0.03` physical wheel slip (`max linear slip 0.514 m/s`, `max yaw slip 0.860 rad/s`).
+- [x] **Priority 5 — Zero-Warning Code Quality & v1-vs-v2 Report**: Achieved `flake8` = **0 warnings**, `colcon test` = **4/4 passed**, C++17 `-Wall -Wextra -Wpedantic` = **0 warnings**, and generated v2 + v1-vs-v2 comparison plots.

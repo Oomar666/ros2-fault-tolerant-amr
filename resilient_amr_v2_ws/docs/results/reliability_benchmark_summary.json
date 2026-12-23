@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "seed": 42,
+  "measured_rtf": 1.028,
+  "total_scenarios": 11,
+  "fault_scenarios": 10,
+  "classification_accuracy_pct": 100.0,
+  "safety_compliance_pct": 100.0,
+  "recovery_success_count": 10,
+  "recovery_success_rate_pct": 100.0,
+  "total_false_positives": 0,
+  "total_false_negatives": 0,
+  "mean_sim_detection_latency_ms": 454.0,
+  "mean_wall_detection_latency_ms": 460.66,
+  "mean_sim_recovery_time_ms": 5184.5,
+  "mean_wall_recovery_time_ms": 5099.85,
+  "baseline_mean_loc_error_m": 0.1125,
+  "fault_mean_loc_error_m": 0.1076
+}

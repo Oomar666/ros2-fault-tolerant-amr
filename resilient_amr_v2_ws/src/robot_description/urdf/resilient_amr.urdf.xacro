@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot name="resilient_amr" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="controllers_file" default=""/>
+
+  <xacro:include filename="$(find robot_description)/urdf/inertial_macros.xacro"/>
+  <xacro:include filename="$(find robot_description)/urdf/chassis.xacro"/>
+  <xacro:include filename="$(find robot_description)/urdf/wheels.xacro"/>
+  <xacro:include filename="$(find robot_description)/urdf/sensors.xacro"/>
+  <xacro:include filename="$(find robot_description)/urdf/ros2_control.xacro"/>
+
+  <xacro:resilient_amr_ros2_control controllers_file="$(arg controllers_file)"/>
+
+</robot>
