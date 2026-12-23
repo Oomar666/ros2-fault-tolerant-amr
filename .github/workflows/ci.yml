@@ -1,0 +1,55 @@
+name: ROS 2 Humble CI (Build, Lint & Unit Tests)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-build-v2:
+    runs-on: ubuntu-22.04
+    container:
+      image: ros:humble-ros-base
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies & flake8
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            python3-flake8 \
+            python3-pytest \
+            python3-numpy \
+            python3-matplotlib \
+            ros-humble-diagnostic-updater \
+            ros-humble-diagnostic-msgs \
+            ros-humble-lifecycle-msgs \
+            ros-humble-nav2-msgs \
+            ros-humble-xacro
+
+      - name: PEP 8 lint check (flake8 = 0 warnings)
+        run: |
+          cd resilient_amr_v2_ws
+          python3 -m flake8 --max-line-length=100 \
+            src/fault_injection/fault_injection \
+            src/robot_health_monitor/robot_health_monitor \
+            src/robot_recovery_manager/robot_recovery_manager \
+            src/robot_mission_manager/robot_mission_manager \
+            src/robot_tests/robot_tests \
+            src/robot_simulation/scripts
+
+      - name: Build resilient_amr_v2_ws (10 packages, C++17 + Python)
+        run: |
+          source /opt/ros/humble/setup.bash
+          cd resilient_amr_v2_ws
+          colcon build --symlink-install
+
+      - name: Run colcon unit tests
+        run: |
+          source /opt/ros/humble/setup.bash
+          cd resilient_amr_v2_ws
+          source install/setup.bash
+          colcon test --packages-select robot_tests --pytest-args -v
+          colcon test-result --test-result-base build/robot_tests --verbose
