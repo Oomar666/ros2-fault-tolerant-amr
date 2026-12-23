@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Chassis geometry parameters -->
+  <xacro:property name="chassis_length" value="0.46"/>
+  <xacro:property name="chassis_width"  value="0.34"/>
+  <xacro:property name="chassis_height" value="0.14"/>
+  <xacro:property name="chassis_mass"   value="8.0"/>
+  <xacro:property name="wheel_radius"   value="0.08"/>
+  <xacro:property name="chassis_z_off"  value="0.05"/>
+
+  <!-- Ground projection frame (REP-105) -->
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_to_base_link" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0.0 0.0 ${wheel_radius}" rpy="0.0 0.0 0.0"/>
+  </joint>
+
+  <!-- Main robot chassis -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0.0 0.0 ${chassis_z_off}" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+      <material name="chassis_slate"/>
+    </visual>
+    <!-- Front direction indicator bumper bar -->
+    <visual>
+      <origin xyz="${chassis_length/2.0 + 0.008} 0.0 ${chassis_z_off}" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="0.016 ${chassis_width * 0.78} 0.04"/>
+      </geometry>
+      <material name="chassis_accent"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 ${chassis_z_off}" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+    </collision>
+    <xacro:inertial_box mass="${chassis_mass}" x="${chassis_length}" y="${chassis_width}" z="${chassis_height}">
+      <origin xyz="0.0 0.0 ${chassis_z_off}" rpy="0.0 0.0 0.0"/>
+    </xacro:inertial_box>
+  </link>
+
+  <!-- Battery pack representation (physical mass + visual module at rear of chassis) -->
+  <link name="battery_link">
+    <visual>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="0.16 0.22 0.06"/>
+      </geometry>
+      <material name="battery_green"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="0.16 0.22 0.06"/>
+      </geometry>
+    </collision>
+    <xacro:inertial_box mass="2.0" x="0.16" y="0.22" z="0.06">
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    </xacro:inertial_box>
+  </link>
+
+  <joint name="battery_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="battery_link"/>
+    <origin xyz="-0.12 0.0 ${chassis_z_off + chassis_height/2.0 + 0.03}" rpy="0.0 0.0 0.0"/>
+  </joint>
+
+  <!-- Health status beacon anchor frame (pure TF frame above LiDAR plane, zero self-occlusion) -->
+  <link name="beacon_link"/>
+
+  <joint name="beacon_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="beacon_link"/>
+    <origin xyz="-0.12 0.0 ${chassis_z_off + chassis_height/2.0 + 0.24}" rpy="0.0 0.0 0.0"/>
+  </joint>
+
+</robot>

@@ -1,0 +1,6 @@
+# Request to inject a single controlled fault.
+FaultSpec fault
+---
+bool success
+string assigned_fault_id
+string message

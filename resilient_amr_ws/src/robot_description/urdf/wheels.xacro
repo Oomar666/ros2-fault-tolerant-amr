@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="wheel_width"      value="0.04"/>
+  <xacro:property name="wheel_mass"       value="0.8"/>
+  <xacro:property name="wheel_separation" value="0.38"/>
+  <xacro:property name="caster_radius"    value="0.03"/>
+  <xacro:property name="caster_mass"      value="0.15"/>
+  <xacro:property name="caster_x_offset"  value="0.17"/>
+
+  <!-- Reusable driven wheel macro -->
+  <xacro:macro name="drive_wheel" params="prefix y_sign">
+    <link name="${prefix}_wheel_link">
+      <visual>
+        <origin xyz="0.0 0.0 0.0" rpy="${pi/2.0} 0.0 0.0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+        <material name="wheel_rubber"/>
+      </visual>
+      <collision>
+        <origin xyz="0.0 0.0 0.0" rpy="${pi/2.0} 0.0 0.0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+      </collision>
+      <xacro:inertial_cylinder mass="${wheel_mass}" length="${wheel_width}" radius="${wheel_radius}">
+        <origin xyz="0.0 0.0 0.0" rpy="${pi/2.0} 0.0 0.0"/>
+      </xacro:inertial_cylinder>
+    </link>
+
+    <joint name="${prefix}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${prefix}_wheel_link"/>
+      <origin xyz="0.0 ${y_sign * wheel_separation / 2.0} 0.0" rpy="0.0 0.0 0.0"/>
+      <axis xyz="0 1 0"/>
+      <dynamics damping="0.1" friction="0.05"/>
+    </joint>
+
+    <gazebo reference="${prefix}_wheel_link">
+      <mu1>1.2</mu1>
+      <mu2>1.2</mu2>
+      <kp>1000000.0</kp>
+      <kd>100.0</kd>
+    </gazebo>
+  </xacro:macro>
+
+  <xacro:drive_wheel prefix="left"  y_sign="1.0"/>
+  <xacro:drive_wheel prefix="right" y_sign="-1.0"/>
+
+  <!-- Low-friction front and rear support casters for pitch stability -->
+  <xacro:macro name="support_caster" params="prefix x_sign">
+    <link name="${prefix}_caster_link">
+      <visual>
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <sphere radius="${caster_radius}"/>
+        </geometry>
+        <material name="caster_steel"/>
+      </visual>
+      <collision>
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <sphere radius="${caster_radius}"/>
+        </geometry>
+      </collision>
+      <xacro:inertial_sphere mass="${caster_mass}" radius="${caster_radius}">
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      </xacro:inertial_sphere>
+    </link>
+
+    <joint name="${prefix}_caster_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${prefix}_caster_link"/>
+      <origin xyz="${x_sign * caster_x_offset} 0.0 ${-(wheel_radius - caster_radius)}" rpy="0.0 0.0 0.0"/>
+    </joint>
+
+    <gazebo reference="${prefix}_caster_link">
+      <mu1>0.005</mu1>
+      <mu2>0.005</mu2>
+    </gazebo>
+  </xacro:macro>
+
+  <xacro:support_caster prefix="front" x_sign="1.0"/>
+  <xacro:support_caster prefix="rear"  x_sign="-1.0"/>
+
+</robot>

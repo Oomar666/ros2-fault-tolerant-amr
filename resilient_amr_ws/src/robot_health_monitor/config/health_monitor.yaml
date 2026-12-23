@@ -1,0 +1,40 @@
+health_monitor_node:
+  ros__parameters:
+    use_sim_time: true
+    nominal_rate_hz: 5.0
+    degraded_rate_hz: 10.0
+
+    # Timeout thresholds (seconds without messages -> STOPPED)
+    lidar_timeout_sec: 0.8
+    odom_timeout_sec: 0.6
+    imu_timeout_sec: 0.6
+    battery_timeout_sec: 3.0
+    ekf_timeout_sec: 1.0
+
+    # Stale timestamp delay thresholds (seconds -> STALE)
+    max_stamp_delay_sec: 0.65
+
+    # Rate minimums (Hz -> WARNING / intermittent dropout)
+    min_lidar_rate_hz: 5.0
+    min_odom_rate_hz: 10.0
+    min_imu_rate_hz: 15.0
+
+    # Data validity & plausibility thresholds
+    max_lidar_nan_ratio: 0.12
+    max_lidar_diff_stddev: 0.45
+    max_odom_twist_cov: 0.20
+    max_imu_ang_vel_radps: 3.2
+    max_imu_cov: 0.30
+    max_odom_lin_vel_mps: 1.6
+    max_odom_ang_vel_radps: 3.2
+    yaw_discrepancy_threshold_radps: 0.45
+    max_localization_uncertainty_m: 0.85
+
+    # Battery thresholds (24V 6S pack)
+    battery_warning_voltage: 21.0
+    battery_critical_voltage: 19.4
+    battery_warning_pct: 25.0
+    battery_critical_pct: 12.0
+
+    # Recovery verification hysteresis window
+    recovery_stability_window_sec: 3.0

@@ -1,0 +1,18 @@
+mission_manager_node:
+  ros__parameters:
+    use_sim_time: true
+    autostart: true
+    fail_next_transition: false
+    dock_x: -4.2
+    dock_y: -3.2
+    dock_yaw: 0.0
+    battery_pct_per_meter: 1.8
+    battery_reserve_floor_pct: 8.0
+    # Flat list [x0, y0, yaw0, x1, y1, yaw1, ...] covering warehouse loop + slip corridor
+    waypoints: [
+      -1.0, -3.2, 0.0,
+       4.0, -3.2, 1.57,
+       4.4,  2.8, 3.14,
+      -1.8,  3.0, -1.57,
+      -4.4,  0.2, -1.57
+    ]

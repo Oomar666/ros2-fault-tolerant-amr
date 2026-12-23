@@ -1,0 +1,34 @@
+diagnostic_aggregator:
+  ros__parameters:
+    use_sim_time: true
+    pub_rate: 2.0
+    base_path: ""
+    analyzers:
+      sensors:
+        type: diagnostic_aggregator/AnalyzerGroup
+        path: Sensors
+        analyzers:
+          lidar:
+            type: diagnostic_aggregator/GenericAnalyzer
+            path: LiDAR
+            contains: ["LiDAR"]
+          odom:
+            type: diagnostic_aggregator/GenericAnalyzer
+            path: WheelOdometry
+            contains: ["Wheel Odometry"]
+          imu:
+            type: diagnostic_aggregator/GenericAnalyzer
+            path: IMU
+            contains: ["IMU"]
+      localization:
+        type: diagnostic_aggregator/GenericAnalyzer
+        path: Localization
+        contains: ["Localization"]
+      power:
+        type: diagnostic_aggregator/GenericAnalyzer
+        path: Power
+        contains: ["Battery"]
+      system:
+        type: diagnostic_aggregator/GenericAnalyzer
+        path: SystemHealth
+        contains: ["Operational State"]

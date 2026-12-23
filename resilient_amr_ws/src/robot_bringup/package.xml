@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>robot_bringup</name>
+  <version>0.1.0</version>
+  <description>Top-level launch files, static warehouse map, and RViz2 dashboards for resilient_amr.</description>
+  <maintainer email="omarmwafy2006@gmail.com">Omar Mwafy</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>robot_description</exec_depend>
+  <exec_depend>robot_simulation</exec_depend>
+  <exec_depend>robot_control</exec_depend>
+  <exec_depend>fault_injection</exec_depend>
+  <exec_depend>robot_health_monitor</exec_depend>
+  <exec_depend>robot_recovery_manager</exec_depend>
+  <exec_depend>robot_mission_manager</exec_depend>
+  <exec_depend>diagnostic_aggregator</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

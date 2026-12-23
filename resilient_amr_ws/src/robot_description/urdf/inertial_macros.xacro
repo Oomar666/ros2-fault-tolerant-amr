@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Standard rigid-body inertial macros -->
+  <xacro:macro name="inertial_box" params="mass x y z *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${mass}"/>
+      <inertia
+        ixx="${(1.0/12.0) * mass * (y*y + z*z)}" ixy="0.0" ixz="0.0"
+        iyy="${(1.0/12.0) * mass * (x*x + z*z)}" iyz="0.0"
+        izz="${(1.0/12.0) * mass * (x*x + y*y)}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_cylinder" params="mass length radius *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${mass}"/>
+      <inertia
+        ixx="${(1.0/12.0) * mass * (3*radius*radius + length*length)}" ixy="0.0" ixz="0.0"
+        iyy="${(1.0/12.0) * mass * (3*radius*radius + length*length)}" iyz="0.0"
+        izz="${(1.0/2.0) * mass * (radius*radius)}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_sphere" params="mass radius *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${mass}"/>
+      <inertia
+        ixx="${(2.0/5.0) * mass * (radius*radius)}" ixy="0.0" ixz="0.0"
+        iyy="${(2.0/5.0) * mass * (radius*radius)}" iyz="0.0"
+        izz="${(2.0/5.0) * mass * (radius*radius)}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Shared visual materials -->
+  <material name="chassis_slate">
+    <color rgba="0.16 0.22 0.29 1.0"/>
+  </material>
+  <material name="chassis_accent">
+    <color rgba="0.12 0.56 0.78 1.0"/>
+  </material>
+  <material name="wheel_rubber">
+    <color rgba="0.12 0.12 0.12 1.0"/>
+  </material>
+  <material name="caster_steel">
+    <color rgba="0.65 0.68 0.72 1.0"/>
+  </material>
+  <material name="lidar_dark">
+    <color rgba="0.08 0.08 0.10 1.0"/>
+  </material>
+  <material name="imu_orange">
+    <color rgba="0.90 0.45 0.10 1.0"/>
+  </material>
+  <material name="battery_green">
+    <color rgba="0.15 0.65 0.30 1.0"/>
+  </material>
+
+</robot>

@@ -1,0 +1,10 @@
+# Request to run a repeatable preset or seeded random multi-fault scenario.
+string scenario_name   # Named preset (e.g., "lidar_plus_slip") or "random"
+int64 seed             # Fixed RNG seed for repeatability (0 = auto-generate)
+uint32 num_faults      # Number of simultaneous faults when scenario_name == "random"
+float32 duration_sec   # Duration in sim seconds (0.0 = persistent)
+---
+bool success
+int64 used_seed
+FaultSpec[] injected_faults
+string message
