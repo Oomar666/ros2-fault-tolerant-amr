@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>ft_robot_bringup</name>
+  <version>1.0.0</version>
+  <description>Top-level bringup launch files unifying simulation, fault injector, lifecycle watchdog, and resilient navigator.</description>
+  <maintainer email="robotics@example.com">Robotics Engineer</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>ft_robot_description</exec_depend>
+  <exec_depend>ft_robot_gazebo</exec_depend>
+  <exec_depend>ft_fault_system</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

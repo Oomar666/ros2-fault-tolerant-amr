@@ -1,0 +1,22 @@
+# ROS 2 / colcon build outputs (never commit build artifacts)
+**/build/
+**/install/
+**/log/
+build/
+install/
+log/
+
+# Python caches & test artifacts
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+*.egg-info/
+
+# Editor / OS / temporary files
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.tmp
